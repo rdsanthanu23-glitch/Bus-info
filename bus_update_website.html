@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Update System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f8fa;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+    }
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+    select, button {
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚌 Bus Update System</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Bus No</th>
+        <th>Route</th>
+        <th>Status</th>
+        <th>Update</th>
+      </tr>
+    </thead>
+    <tbody id="busTable">
+      <tr>
+        <td>101</td>
+        <td>City Center → Airport</td>
+        <td class="status">On Time</td>
+        <td>
+          <select>
+            <option>On Time</option>
+            <option>Delayed</option>
+            <option>Cancelled</option>
+          </select>
+          <button onclick="updateStatus(this)">Update</button>
+        </td>
+      </tr>
+      <tr>
+        <td>202</td>
+        <td>Station → Mall</td>
+        <td class="status">Delayed</td>
+        <td>
+          <select>
+            <option>On Time</option>
+            <option selected>Delayed</option>
+            <option>Cancelled</option>
+          </select>
+          <button onclick="updateStatus(this)">Update</button>
+        </td>
+      </tr>
+      <tr>
+        <td>303</td>
+        <td>University → Downtown</td>
+        <td class="status">Cancelled</td>
+        <td>
+          <select>
+            <option>On Time</option>
+            <option>Delayed</option>
+            <option selected>Cancelled</option>
+          </select>
+          <button onclick="updateStatus(this)">Update</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    function updateStatus(button) {
+      const row = button.parentNode.parentNode;
+      const newStatus = row.querySelector("select").value;
+      row.querySelector(".status").textContent = newStatus;
+      alert(`Bus status updated to: ${newStatus}`);
+    }
+  </script>
+</body>
+</html>
